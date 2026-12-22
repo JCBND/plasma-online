@@ -14,8 +14,6 @@ export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
   const totalKopecks = view.totalKopecks;
   const showMoneyLine = scenario.id !== 'accepted' && totalKopecks !== null;
   const isPreliminary = scenario.totalKind === 'preliminary';
-  const invoiceHref = view.invoiceHref;
-  const showInvoiceLink = invoiceHref !== null && !isPreliminary;
 
   return (
     <header className={styles.header}>
@@ -32,18 +30,9 @@ export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
         {showMoneyLine ? (
           <p className={styles.moneyLine}>
             {isPreliminary ? (
-              <span className={styles.prelim}>предварительно</span>
+              <span className={styles.prelim}>Предварительная оплата</span>
             ) : null}
             <span>{formatKopecks(totalKopecks)}</span>
-            {showInvoiceLink ? (
-              <a
-                className={styles.invoiceLink}
-                href={invoiceHref}
-                download="invoice-demo.pdf"
-              >
-                Скачать счёт
-              </a>
-            ) : null}
           </p>
         ) : null}
       </div>

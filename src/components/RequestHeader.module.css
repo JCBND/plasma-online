@@ -68,11 +68,6 @@
   font-size: 0.9rem;
 }
 
-.invoiceLink {
-  color: var(--text);
-  font-weight: 600;
-}
-
 .facts {
   display: grid;
   gap: 0.7rem;
