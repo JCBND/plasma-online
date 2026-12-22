@@ -29,9 +29,9 @@ export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
         </p>
         {showMoneyLine ? (
           <p className={styles.moneyLine}>
-            {isPreliminary ? (
-              <span className={styles.prelim}>Предварительная оплата</span>
-            ) : null}
+            <span className={styles.prelim}>
+              {isPreliminary ? 'Предварительная оплата' : 'Итог'}
+            </span>
             <span>{formatKopecks(totalKopecks)}</span>
           </p>
         ) : null}
