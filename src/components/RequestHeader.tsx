@@ -13,6 +13,9 @@ export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
   const actionNeeded = scenario.needsAttention;
   const totalKopecks = view.totalKopecks;
   const showMoneyLine = scenario.id !== 'accepted' && totalKopecks !== null;
+  const isPreliminary = scenario.totalKind === 'preliminary';
+  const invoiceHref = view.invoiceHref;
+  const showInvoiceLink = invoiceHref !== null && !isPreliminary;
 
   return (
     <header className={styles.header}>
@@ -28,14 +31,14 @@ export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
         </p>
         {showMoneyLine ? (
           <p className={styles.moneyLine}>
-            <span>{formatKopecks(totalKopecks)}</span>
-            {scenario.totalKind === 'preliminary' ? (
+            {isPreliminary ? (
               <span className={styles.prelim}>предварительно</span>
             ) : null}
-            {view.invoiceHref !== null ? (
+            <span>{formatKopecks(totalKopecks)}</span>
+            {showInvoiceLink ? (
               <a
                 className={styles.invoiceLink}
-                href={view.invoiceHref}
+                href={invoiceHref}
                 download="invoice-demo.pdf"
               >
                 Скачать счёт
