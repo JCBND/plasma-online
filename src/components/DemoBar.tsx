@@ -18,20 +18,30 @@ type DemoBarProps = {
 export function DemoBar({ value, onChange }: DemoBarProps) {
   return (
     <div className={styles.bar}>
-      <p className={styles.mark}>Демо</p>
-      <div className={styles.switcher} role="group" aria-label="Демонстрационные состояния заявки">
-        {DEMO_STATES.map((state) => (
-          <button
-            key={state}
-            type="button"
-            className={state === value ? styles.active : styles.button}
-            aria-pressed={state === value}
-            onClick={() => onChange(state)}
-          >
-            {LABELS[state]}
-          </button>
-        ))}
+      <div className={styles.row}>
+        <p className={styles.mark}>Демо</p>
+        <div
+          className={styles.switcher}
+          role="group"
+          aria-label="Демонстрационные состояния заявки"
+        >
+          {DEMO_STATES.map((state) => (
+            <button
+              key={state}
+              type="button"
+              className={state === value ? styles.active : styles.button}
+              aria-pressed={state === value}
+              onClick={() => onChange(state)}
+            >
+              {LABELS[state]}
+            </button>
+          ))}
+        </div>
       </div>
+      <p className={styles.note}>
+        Переключатель для проверки прототипа. В рабочей системе статус меняется
+        по мере обработки заявки.
+      </p>
     </div>
   );
 }

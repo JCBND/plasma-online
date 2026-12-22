@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   nextStateAfterClarification,
+  nextStateAfterPayment,
   readDemoState,
   SCENARIOS,
 } from '../status/scenarios';
@@ -15,6 +16,10 @@ describe('demo states', () => {
 
   it('returns matching after a clarification answer', () => {
     expect(nextStateAfterClarification()).toBe('matching');
+  });
+
+  it('returns paid after a simulated payment', () => {
+    expect(nextStateAfterPayment()).toBe('paid');
   });
 
   it('falls back to matching for an unknown state', () => {

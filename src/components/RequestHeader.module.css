@@ -14,6 +14,11 @@
   font-weight: 700;
 }
 
+.title:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .status {
   font-size: 1.15rem;
   font-weight: 600;

@@ -4,9 +4,10 @@ import styles from './Summary.module.css';
 
 type SummaryProps = {
   view: CabinetView;
+  onSimulatePayment?: () => void;
 };
 
-export function Summary({ view }: SummaryProps) {
+export function Summary({ view, onSimulatePayment }: SummaryProps) {
   const waitingPayment =
     view.scenario.processing === 'offer_ready' &&
     view.scenario.payment === 'unpaid';
@@ -26,6 +27,15 @@ export function Summary({ view }: SummaryProps) {
       <p className={waitingPayment ? styles.payAttention : styles.pay}>
         Оплата: {view.paymentLabel}
       </p>
+      {waitingPayment && onSimulatePayment !== undefined ? (
+        <button
+          className={styles.payDemo}
+          type="button"
+          onClick={onSimulatePayment}
+        >
+          Имитировать оплату (демо)
+        </button>
+      ) : null}
       {view.invoiceHref !== null ? (
         <p className={styles.invoice}>
           <a

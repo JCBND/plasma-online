@@ -1,17 +1,21 @@
+import type { Ref } from 'react';
 import type { CabinetView } from '../domain/types';
 import styles from './RequestHeader.module.css';
 
 type RequestHeaderProps = {
   view: CabinetView;
+  headingRef: Ref<HTMLHeadingElement>;
 };
 
-export function RequestHeader({ view }: RequestHeaderProps) {
+export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
   const { scenario } = view;
 
   return (
     <header className={styles.header}>
       <p className={styles.kicker}>Кабинет покупателя</p>
-      <h1 className={styles.title}>Заявка № {view.orderNumber}</h1>
+      <h1 ref={headingRef} className={styles.title} tabIndex={-1}>
+        Заявка № {view.orderNumber}
+      </h1>
       <p className={styles.status}>{scenario.headline}</p>
       <dl className={styles.facts}>
         <div>

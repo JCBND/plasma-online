@@ -1,12 +1,17 @@
 .bar {
   max-width: var(--page);
   margin: 0 auto 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 0.85rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--line);
 }
 
 .mark {
@@ -35,4 +40,9 @@
 .active {
   border-color: var(--text);
   font-weight: 600;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
 }

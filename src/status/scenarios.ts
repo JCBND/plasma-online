@@ -150,6 +150,10 @@ export function nextStateAfterClarification(): DemoState {
   return TRANSITIONS.clarification.submit;
 }
 
+export function nextStateAfterPayment(): DemoState {
+  return TRANSITIONS.offer_ready.pay;
+}
+
 const VISIBLE_STAGE_LABELS: Record<VisibleStage['id'], string> = {
   accepted: 'Заявка принята',
   matching: 'Подбор товаров',
