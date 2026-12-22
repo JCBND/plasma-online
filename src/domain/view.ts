@@ -35,7 +35,7 @@ export function buildCabinetView(
     totalCount: order.totalCount,
     evaluatedLabel: `Оценено ${pricedCount} из ${order.totalCount}`,
     totalKopecks,
-    totalCaption: totalCaption(scenario, pricedCount, order.totalCount),
+    totalCaption: totalCaption(scenario),
     items,
     stages: visibleStages(scenario),
     invoiceHref: scenario.showInvoice
@@ -46,18 +46,14 @@ export function buildCabinetView(
   };
 }
 
-function totalCaption(
-  scenario: Scenario,
-  pricedCount: number,
-  totalCount: number,
-): string {
+function totalCaption(scenario: Scenario): string {
   if (scenario.totalKind === 'none') {
     return 'Итог появится после подбора позиций.';
   }
   if (scenario.totalKind === 'preliminary') {
-    return `Итог предварительный: оценено ${pricedCount} из ${totalCount}, сумма ещё может измениться.`;
+    return 'Итог предварительный, сумма ещё может измениться.';
   }
-  return `Итог окончательный по ${pricedCount} из ${totalCount} позиций.`;
+  return 'Итог окончательный.';
 }
 
 function toCabinetItem(

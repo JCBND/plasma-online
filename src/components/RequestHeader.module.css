@@ -48,8 +48,29 @@
 }
 
 .actionNeeded .actionLabel,
-.actionNeeded p:last-child {
+.actionNeeded .actionText {
   color: var(--accent-text);
+}
+
+.moneyLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+  margin-top: 0.35rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prelim {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.invoiceLink {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .facts {

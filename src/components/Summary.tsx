@@ -22,7 +22,7 @@ export function Summary({ view, onSimulatePayment }: SummaryProps) {
           ? 'Сумма появится позже'
           : formatKopecks(view.totalKopecks)}
       </p>
-      <p>{view.evaluatedLabel}</p>
+      {view.totalKopecks !== null ? <p>{view.evaluatedLabel}</p> : null}
       <p className={styles.caption}>{view.totalCaption}</p>
       <p className={waitingPayment ? styles.payAttention : styles.pay}>
         Оплата: {view.paymentLabel}

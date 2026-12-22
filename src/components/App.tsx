@@ -92,13 +92,13 @@ export function App() {
         {demoState === 'matching' && clarificationAnswer !== null ? (
           <ClarificationNotice answer={clarificationAnswer} />
         ) : null}
+        <Items items={view.items} offerMode={scenario.offerMode} />
         <Summary
           view={view}
           onSimulatePayment={
             demoState === 'offer_ready' ? simulatePayment : undefined
           }
         />
-        <Items items={view.items} offerMode={scenario.offerMode} />
         <Payer payer={view.payer} />
       </main>
     </div>
