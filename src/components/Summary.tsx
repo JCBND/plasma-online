@@ -12,6 +12,17 @@ export function Summary({ view, onSimulatePayment }: SummaryProps) {
     view.scenario.processing === 'offer_ready' &&
     view.scenario.payment === 'unpaid';
 
+  if (view.scenario.id === 'accepted') {
+    return (
+      <section className={styles.summary} aria-labelledby="summary-title">
+        <h2 id="summary-title" className={styles.title}>
+          Итог и оплата
+        </h2>
+        <p>Сумма и счёт появятся после подбора позиций</p>
+      </section>
+    );
+  }
+
   return (
     <section className={styles.summary} aria-labelledby="summary-title">
       <h2 id="summary-title" className={styles.title}>
