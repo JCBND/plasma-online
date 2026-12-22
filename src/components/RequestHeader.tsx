@@ -9,6 +9,7 @@ type RequestHeaderProps = {
 
 export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
   const { scenario } = view;
+  const actionNeeded = scenario.needsAttention;
 
   return (
     <header className={styles.header}>
@@ -17,24 +18,22 @@ export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
         Заявка № {view.orderNumber}
       </h1>
       <p className={styles.status}>{scenario.headline}</p>
+      <div
+        className={actionNeeded ? styles.actionNeeded : styles.actionIdle}
+      >
+        <p className={styles.actionLabel}>Ваше действие</p>
+        <p>
+          {scenario.buyerAction ?? 'Сейчас от вас ничего не требуется.'}
+        </p>
+      </div>
       <dl className={styles.facts}>
-        <div>
+        <div className={styles.fact}>
           <dt>Сейчас</dt>
           <dd>{scenario.happening}</dd>
         </div>
-        <div>
-          <dt>Пройдено</dt>
-          <dd>{scenario.passed}</dd>
-        </div>
-        <div>
+        <div className={styles.fact}>
           <dt>Дальше</dt>
           <dd>{scenario.next}</dd>
-        </div>
-        <div className={scenario.needsAttention ? styles.action : undefined}>
-          <dt>Ваше действие</dt>
-          <dd>
-            {scenario.buyerAction ?? 'Сейчас от вас ничего не требуется.'}
-          </dd>
         </div>
       </dl>
     </header>

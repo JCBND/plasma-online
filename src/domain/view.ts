@@ -42,7 +42,6 @@ export function buildCabinetView(
       ? invoiceHref(baseUrl, order.invoice.filename)
       : null,
     invoiceNumber: order.invoice.number,
-    invoiceNote: order.invoice.note,
     payer: order.payer,
   };
 }

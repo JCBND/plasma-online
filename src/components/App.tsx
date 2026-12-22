@@ -79,6 +79,10 @@ export function App() {
       <DemoBar value={demoState} onChange={changeDemoState} />
       <main className={styles.sheet}>
         <RequestHeader view={view} headingRef={headingRef} />
+        <Stages
+          stages={view.stages}
+          clarification={scenario.processing === 'clarification'}
+        />
         {scenario.showClarificationForm && pendingItem !== undefined ? (
           <ClarificationForm
             itemId={pendingItem.id}
@@ -93,10 +97,6 @@ export function App() {
           onSimulatePayment={
             demoState === 'offer_ready' ? simulatePayment : undefined
           }
-        />
-        <Stages
-          stages={view.stages}
-          clarification={scenario.processing === 'clarification'}
         />
         <Items items={view.items} offerMode={scenario.offerMode} />
         <Payer payer={view.payer} />

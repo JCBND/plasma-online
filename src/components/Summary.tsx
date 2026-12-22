@@ -45,9 +45,6 @@ export function Summary({ view, onSimulatePayment }: SummaryProps) {
           >
             Скачать счёт (PDF)
           </a>
-          <span className={styles.invoiceMeta}>
-            {view.invoiceNumber}. {view.scenario.invoiceHint} {view.invoiceNote}
-          </span>
         </p>
       ) : (
         <p className={styles.caption}>{view.scenario.invoiceHint}</p>

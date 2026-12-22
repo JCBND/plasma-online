@@ -35,7 +35,6 @@ export type Payer = {
   address: string;
   email: string;
   isFictional: boolean;
-  note: string;
 };
 
 export type Invoice = {
@@ -43,7 +42,6 @@ export type Invoice = {
   filename: string;
   url: string;
   isTraining: boolean;
-  note: string;
 };
 
 export type Order = {
@@ -77,7 +75,6 @@ export type Scenario = {
   payment: PaymentStatus;
   headline: string;
   happening: string;
-  passed: string;
   next: string;
   buyerAction: string | null;
   needsAttention: boolean;
@@ -117,6 +114,5 @@ export type CabinetView = {
   stages: VisibleStage[];
   invoiceHref: string | null;
   invoiceNumber: string;
-  invoiceNote: string;
   payer: Payer;
 };
