@@ -1,0 +1,53 @@
+.summary {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.2rem;
+}
+
+.title {
+  font-size: 1.05rem;
+}
+
+.total {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.caption,
+.invoiceMeta {
+  color: var(--muted);
+}
+
+.pay {
+  margin-top: 0.35rem;
+}
+
+.payAttention {
+  margin-top: 0.35rem;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.invoice {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.download {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--text);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.download:hover {
+  background: #f4f6fa;
+}

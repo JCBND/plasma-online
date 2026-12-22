@@ -1,0 +1,37 @@
+.title {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.list div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.list dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin-top: 0.85rem;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

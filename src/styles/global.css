@@ -1,0 +1,64 @@
+:root {
+  --bg: #ffffff;
+  --text: #1b2a4a;
+  --muted: #4d5b78;
+  --line: #d5dce8;
+  --line-strong: #b7c2d4;
+  --accent: #d35400;
+  --accent-text: #9a3d00;
+  --focus: #1b2a4a;
+  --page: 52rem;
+  font-family: 'Golos Text', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.45;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+textarea,
+a {
+  font: inherit;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+table {
+  border-collapse: collapse;
+}

@@ -1,0 +1,115 @@
+.title {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.tableWrap {
+  display: none;
+}
+
+.table {
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65rem 0.5rem 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.table th.qty,
+.table td.qty,
+.table th.numeric,
+.table td.numeric {
+  text-align: right;
+}
+
+.table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.name {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.sku {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.pending {
+  color: var(--muted);
+}
+
+.qty {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  padding: 0.85rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.cardIndex,
+.cardLabel,
+.meta dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 0.75rem;
+  margin: 0.45rem 0 0;
+}
+
+.meta div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.meta dd {
+  margin: 0;
+}
+
+.card,
+.card .qty,
+.meta dd {
+  text-align: left;
+}
+
+@media (min-width: 720px) {
+  .tableWrap {
+    display: block;
+  }
+
+  .cards {
+    display: none;
+  }
+}
