@@ -15,13 +15,30 @@ export function Items({ items, offerMode }: ItemsProps) {
         Позиции заявки
       </h2>
       <div className={styles.tableWrap}>
-        <table className={styles.table}>
+        <table
+          className={
+            showMoney ? styles.table : `${styles.table} ${styles.tableCompact}`
+          }
+        >
+          <colgroup>
+            <col className={styles.colIndex} />
+            <col className={styles.colClient} />
+            <col className={styles.colQty} />
+            <col className={styles.colOffer} />
+            {showMoney ? (
+              <>
+                <col className={styles.colPrice} />
+                <col className={styles.colSum} />
+                <col className={styles.colEta} />
+              </>
+            ) : null}
+          </colgroup>
           <thead>
             <tr>
               <th scope="col">№</th>
               <th scope="col">Вы просили</th>
               <th scope="col" className={styles.numeric}>
-                Кол-во
+                Количество
               </th>
               <th scope="col">Предлагаем</th>
               {showMoney ? (
@@ -32,7 +49,7 @@ export function Items({ items, offerMode }: ItemsProps) {
                   <th scope="col" className={styles.numeric}>
                     Сумма
                   </th>
-                  <th scope="col">Срок</th>
+                  <th scope="col">Срок отгрузки</th>
                 </>
               ) : null}
             </tr>
@@ -83,7 +100,7 @@ function ItemRow({
           </td>
           <td className={styles.numeric}>{item.priceLabel}</td>
           <td className={styles.numeric}>{item.lineTotalLabel}</td>
-          <td>{item.shippingEta ?? 'Появится позже'}</td>
+          <td className={styles.eta}>{item.shippingEta ?? 'Появится позже'}</td>
         </>
       )}
     </tr>
@@ -127,7 +144,7 @@ function ItemCard({
                 <dd>{item.lineTotalLabel}</dd>
               </div>
               <div>
-                <dt>Срок</dt>
+                <dt>Срок отгрузки</dt>
                 <dd>{item.shippingEta ?? 'Появится позже'}</dd>
               </div>
             </dl>

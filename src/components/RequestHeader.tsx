@@ -30,7 +30,7 @@ export function RequestHeader({ view, headingRef }: RequestHeaderProps) {
         {showMoneyLine ? (
           <p className={styles.moneyLine}>
             <span className={styles.prelim}>
-              {isPreliminary ? 'Предварительная оплата' : 'Итог'}
+              {isPreliminary ? 'Предварительный итог' : 'Итог'}
             </span>
             <span>{formatKopecks(totalKopecks)}</span>
           </p>
