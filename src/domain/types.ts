@@ -35,6 +35,7 @@ export type Payer = {
   address: string;
   email: string;
   isFictional: boolean;
+  note: string;
 };
 
 export type Invoice = {
@@ -42,6 +43,7 @@ export type Invoice = {
   filename: string;
   url: string;
   isTraining: boolean;
+  note: string;
 };
 
 export type Order = {

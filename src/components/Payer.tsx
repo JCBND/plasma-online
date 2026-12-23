@@ -33,6 +33,7 @@ export function Payer({ payer }: PayerProps) {
           <dd>{payer.email}</dd>
         </div>
       </dl>
+      <p className={styles.note}>Учебные данные, счёт не для оплаты</p>
     </section>
   );
 }

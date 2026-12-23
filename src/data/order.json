@@ -11,13 +11,15 @@
     "kpp": "000000000",
     "address": "Учебный адрес, дом 0",
     "email": "buyer@example.com",
-    "isFictional": true
+    "isFictional": true,
+    "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
   },
   "invoice": {
     "number": "DEMO-853933",
     "filename": "invoice-demo.pdf",
     "url": "/materials/invoice-demo.pdf",
-    "isTraining": true
+    "isTraining": true,
+    "note": "Учебный счёт. Не для реальных платежей."
   },
   "items": [
     {

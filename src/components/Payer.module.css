@@ -25,6 +25,12 @@
   overflow-wrap: anywhere;
 }
 
+.note {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 @media (min-width: 720px) {
   .list {
     grid-template-columns: 1fr 1fr;
